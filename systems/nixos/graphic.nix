@@ -31,10 +31,12 @@
   ];
 
   programs = {
-    river = {
+    kwm = {
       enable = true;
+      withUWSM = true;
       extraPackages = with pkgs; [
         alacritty-graphics
+        kwim
         pamixer
         kanshi
         yambar
@@ -63,6 +65,17 @@
     kdeconnect.enable = true;
     steam.enable = true;
   };
+
+  /*
+    Keep the guards of /etc/profile out of the systemd user manager, so
+    that login shells started by user services, such as the one with which
+    T3 Code reads the PATH of the user, still set up the environment.
+
+    TODO: drop once nixpkgs does this in programs.uwsm.
+  */
+  environment.etc."xdg/uwsm/env.d/nixos-profile-guards".text = ''
+    export UWSM_NEVER_EXPORT_VARNAMES="''${UWSM_NEVER_EXPORT_VARNAMES}''${UWSM_NEVER_EXPORT_VARNAMES:+ }__ETC_PROFILE_DONE __NIXOS_SET_ENVIRONMENT_DONE"
+  '';
 
   services = {
     emacs.package = pkgs.emacs-git;
