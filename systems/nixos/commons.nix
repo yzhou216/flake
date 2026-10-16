@@ -11,6 +11,7 @@
     ../vc.nix
     ../editors.nix
     ../man.nix
+    ../t3code.nix
   ];
 
   # Bootloader
@@ -141,6 +142,13 @@
         "--operator=yiyu"
         "--ssh"
       ];
+    };
+
+    # Reachable over the network
+    t3code = {
+      user = "yiyu";
+      host = "0.0.0.0";
+      openFirewall = true;
     };
 
     keyd = {
