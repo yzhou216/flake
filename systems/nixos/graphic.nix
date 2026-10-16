@@ -78,6 +78,8 @@
     export UWSM_NEVER_EXPORT_VARNAMES="''${UWSM_NEVER_EXPORT_VARNAMES}''${UWSM_NEVER_EXPORT_VARNAMES:+ }__ETC_PROFILE_DONE __NIXOS_SET_ENVIRONMENT_DONE"
   '';
 
+  xdg.portal.wlr.settings.screencast.chooser_type = "none";
+
   services = {
     emacs.package = pkgs.emacs-git;
     wlock.enable = true;
