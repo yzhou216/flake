@@ -105,6 +105,12 @@
             (fetchPrCommit 550395 "95213484d31f167321bcf01af375f77c57fa538b" "sha256-WC4SVSAivKi8SX4L6dFsq0n5BAgnJjuPnAQrLwsrB6g=")
             # kwim: init at 0.2.0
             (fetchPrCommit 550395 "a6846d48060dd112964e2ee55935692f8838bf5e" "sha256-sfZC7jThRQhnaBwBw/dw2EQXUzP3YwKDS6tzV2YVC44=")
+
+            # https://github.com/NixOS/nixpkgs/pull/566470
+            # maintainers: add jakob1379
+            (fetchPrCommit 566470 "094265f353ac97584592b65fdcade927cd628c4e" "sha256-Y+QRgmLs6ooXo0N0YGWhRVaHP5pqK6zf5bNMbi7k9Xg=")
+            # nixos/t3code: init
+            (fetchPrCommit 566470 "c73e1fccfdf1e52182d9693b645587e3f4c27310" "sha256-C8WLiZVYUaPYhH7bKRYriy0+FpT9MWYiCeAmDUKeSz0=")
           ];
         };
 
@@ -119,6 +125,59 @@
           // args
           // {
             modules = args.modules ++ [ { config.nixpkgs.flake.source = nixpkgs-patched.outPath; } ];
+          }
+        );
+
+      /*
+        nix-darwin with open pull requests applied on top.  Each pull
+        request is fetched at its current head whenever the flake is
+        evaluated, which needs --impure.  The patched tree is imported
+        during evaluation, so it is patched with the packages of the
+        evaluating system, which can always build it.  The diffs leave
+        out release.nix, which registers the tests of nix-darwin and
+        changes too often for them to apply.
+
+        TODO: remove each pull request once it is merged, and go back
+        to `darwin.lib.darwinSystem` once none are left.
+      */
+      darwin-patched =
+        let
+          pkgs = nixpkgs.legacyPackages.${builtins.currentSystem};
+          fetchPr =
+            pr:
+            pkgs.runCommand "nix-darwin-${toString pr}.diff" { nativeBuildInputs = [ pkgs.patchutils ]; } ''
+              filterdiff -p1 -x release.nix ${builtins.fetchurl "https://github.com/nix-darwin/nix-darwin/pull/${toString pr}.diff"} >$out
+            '';
+        in
+        pkgs.applyPatches {
+          name = "darwin-patched";
+          src = darwin;
+          patches = [
+            # services/t3code: init
+            (fetchPr 1921)
+          ];
+        };
+
+      # Same as `darwin.lib.darwinSystem`, but from the patched tree
+      darwinSystem-patched =
+        args:
+        import "${darwin-patched}/eval-config.nix" (
+          { inherit (nixpkgs) lib; }
+          // builtins.removeAttrs args [ "system" ]
+          // {
+            modules = args.modules ++ [
+              (
+                { lib, ... }:
+                {
+                  nixpkgs.system = lib.mkDefault args.system;
+                  nixpkgs.source = lib.mkDefault nixpkgs;
+                  nixpkgs.flake.source = lib.mkDefault nixpkgs.outPath;
+                  system.checks.verifyNixPath = lib.mkDefault false;
+                  system.darwinVersionSuffix = ".${darwin.shortRev or darwin.dirtyShortRev or "dirty"}";
+                  system.darwinRevision = lib.mkIf (darwin ? rev) darwin.rev;
+                }
+              )
+            ];
           }
         );
     in
@@ -155,7 +214,7 @@
           bcachefs/swap layout:
           `$ nix build .#nixosConfigurations.router.config.system.build.vmWithDisko --impure`
         */
-        router = nixpkgs.lib.nixosSystem {
+        router = nixosSystem-patched {
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
@@ -285,7 +344,7 @@
         openwrt-imagebuilder.lib.build config;
 
       darwinConfigurations = {
-        iris = darwin.lib.darwinSystem {
+        iris = darwinSystem-patched {
           system = "aarch64-darwin";
           modules = [
             mac-app-util.darwinModules.default
@@ -310,7 +369,7 @@
           ];
         };
 
-        lexi = darwin.lib.darwinSystem {
+        lexi = darwinSystem-patched {
           system = "aarch64-darwin";
           modules = [
             mac-app-util.darwinModules.default
