@@ -12,6 +12,7 @@
     ../editors.nix
     ../man.nix
     ../t3code.nix
+    ./t3code-themes.nix
   ];
 
   # Bootloader
