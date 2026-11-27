@@ -4,20 +4,11 @@
   ...
 }:
 {
+  imports = [ ../../systems/nix.nix ];
+
   boot.supportedFilesystems.bcachefs = true;
   isoImage.squashfsCompression = "zstd";
   zramSwap.enable = true;
-
-  nix = {
-    package = pkgs.lix;
-    channel.enable = false;
-    settings = {
-      experimental-features = "nix-command flakes";
-      nix-path = "nixpkgs=flake:nixpkgs";
-      use-xdg-base-directories = true;
-      auto-optimise-store = true;
-    };
-  };
 
   services = {
     openssh.enable = true;
