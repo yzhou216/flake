@@ -2,7 +2,6 @@
 {
   imports = [
     ./state-version.nix
-    ../commons.nix
     ../../systems/nixos/graphic.nix
     ../../disko/bcachefs.nix
   ];

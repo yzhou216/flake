@@ -5,6 +5,7 @@
 }:
 {
   imports = [
+    ../nix.nix
     ../nixpkgs.nix
     ../shell.nix
     ../dev.nix
