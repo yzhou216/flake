@@ -108,13 +108,12 @@ rec {
       {
         inherit (nixpkgs) lib;
       }
-      // builtins.removeAttrs args [ "system" ]
+      // args
       // {
         modules = args.modules ++ [
           (
             { lib, ... }:
             {
-              nixpkgs.system = lib.mkDefault args.system;
               nixpkgs.source = lib.mkDefault nixpkgs;
               nixpkgs.flake.source = lib.mkDefault nixpkgs.outPath;
               system.checks.verifyNixPath = lib.mkDefault false;
