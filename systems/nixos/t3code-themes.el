@@ -97,6 +97,15 @@
   (symbol-value
    (plist-get (get theme 'theme-properties) :modus-core-palette)))
 
+;; Modus themes 5.3 export the function that looks up a color.  Modus
+;; themes 5.2, which Emacs 31 bundles, keep it private, so fall back to
+;; the private name.
+(defun t3code-themes-palette-value (color palette)
+  "Return the value of COLOR in PALETTE, following named references."
+  (if (fboundp 'modus-themes-retrieve-palette-value)
+      (modus-themes-retrieve-palette-value color palette)
+    (modus-themes--retrieve-palette-value color palette)))
+
 (defun t3code-themes-file (theme name)
   "Return the t3code theme file for Modus THEME, displayed as NAME."
   (let ((palette (t3code-themes-palette theme)))
@@ -108,10 +117,10 @@
          (lambda (role)
            (cons
             (car role)
-            (modus-themes-retrieve-palette-value (cdr role) palette)))
+            (t3code-themes-palette-value (cdr role) palette)))
          t3code-themes-roles)))))
 
-(let ((dir (file-name-as-directory (car command-line-args-left))))
+(let ((dir (file-name-as-directory (pop command-line-args-left))))
   (make-directory dir t)
   (dolist (variant t3code-themes-variants)
     (load-theme (car variant) t t)
