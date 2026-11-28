@@ -64,9 +64,6 @@
       openwrt-imagebuilder,
       darwin,
       nix-homebrew,
-      homebrew-bundle,
-      homebrew-core,
-      homebrew-cask,
       mac-app-util,
       ...
     }@inputs:
