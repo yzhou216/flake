@@ -138,16 +138,15 @@
         galago = mkNixos "galago";
 
         /*
-          When testing out in an VM, `$ nixos-rebuild build-vm --flake
-          .#router` won't work, since it builds the stock
-          `system.build.vm`, which boots an empty overlay root and
+          When testing in a VM, `$ nixos-rebuild build-vm --flake
+          .#router` does not work, since it builds the stock
+          `system.build.vm`, which boots a blank root disk image and
           ignores the disko layout entirely (no bcachefs partitions,
           no swap, and no mounted subvolumes).  It also fails pure
-          evaluation, because importing
-          `../../systems/nixos/commons.nix` pulls in the emacs-overlay
-          `fetchTarball` without a pinned `sha256`.  Instead, build a
-          VM backed by a real disko image, which boots the actual
-          bcachefs/swap layout:
+          evaluation, because systems/nixos/commons.nix fetches
+          emacs-overlay and Emacs from master without pinned hashes.
+          Instead, build a VM backed by a real disko image, which boots
+          the actual bcachefs and swap layout:
           `$ nix build .#nixosConfigurations.router.config.system.build.vmWithDisko --impure`
         */
         router = mkNixos "router";
