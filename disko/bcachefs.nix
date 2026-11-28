@@ -46,10 +46,7 @@
 
     bcachefs_filesystems.mounted_subvolumes = {
       type = "bcachefs_filesystem";
-      extraFormatArgs = [
-        "--compression=zstd"
-        "--background_compression=zstd"
-      ];
+      extraFormatArgs = [ "--compression=zstd" ];
 
       subvolumes = {
         /*
