@@ -46,11 +46,6 @@
       flake = false;
     };
 
-    homebrew-bundle = {
-      url = "github:homebrew/homebrew-bundle";
-      flake = false;
-    };
-
     mac-app-util.url = "github:hraban/mac-app-util";
 
     treefmt-nix = {
@@ -125,7 +120,6 @@
                   taps = {
                     "homebrew/homebrew-core" = inputs.homebrew-core;
                     "homebrew/homebrew-cask" = inputs.homebrew-cask;
-                    "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
                   };
 
                   # Enable fully-declarative tap management
