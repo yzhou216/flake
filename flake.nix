@@ -58,7 +58,6 @@
       nixpkgs,
       nix-flatpak,
       nixos-facter-modules,
-      disko,
       openwrt-imagebuilder,
       darwin,
       nix-homebrew,
@@ -67,7 +66,7 @@
       ...
     }@inputs:
     let
-      inherit (import ./patched.nix inputs) nixosSystem-patched;
+      inherit (import ./patched.nix inputs) nixosSystem-patched disko-patched;
 
       /*
         Build the NixOS system of the machine in machines/<name>, with
@@ -92,7 +91,7 @@
                 else
                   throw "machines/${name}/facter.json is missing from the flake source; run nixos-anywhere with `--generate-hardware-config nixos-facter machines/${name}/facter.json` and `git add` the report";
             }
-            disko.nixosModules.disko
+            "${disko-patched}/module.nix"
             ./machines/${name}
           ];
         };
