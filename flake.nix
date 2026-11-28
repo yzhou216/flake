@@ -151,6 +151,13 @@
               includes = [ "lib/types/bcachefs_filesystem.nix" ];
               hash = "sha256-Nn90oF9sgP4Snc3yE3+t5JHkh/v8xmottPpoZEQ2sv8=";
             })
+
+            # https://github.com/nix-community/disko/pull/1317
+            # lib/types/bcachefs: format devices without a label
+            (pkgs.fetchpatch {
+              url = "https://github.com/nix-community/disko/commit/e3d15a59209e6e6f2d820cdc44329e91d5db549d.patch";
+              hash = "sha256-CJbChU3b4GD3FRKkooy2rYRZGw9avBebJsVooAxOAIA=";
+            })
           ];
         };
     in
