@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ...
@@ -18,6 +19,23 @@
   # Bootloader
   boot = {
     kernelPackages = pkgs.linuxPackages_testing;
+
+    # Build the out-of-tree bcachefs module on 7.4, which made struct
+    # mnt_idmap const throughout the VFS, with the 7.3.6 workqueue fix from
+    # nixpkgs b1553ce39d66 until the pinned nixpkgs carries it
+    # TODO: remove once linuxPackages.bcachefs builds on 7.4 in nixpkgs
+    bcachefs.modulePackage =
+      (config.boot.kernelPackages.callPackage pkgs.bcachefs-tools.kernelModule { }).overrideAttrs
+        (prevAttrs: {
+          patches =
+            prevAttrs.patches or [ ]
+            ++ lib.optional (
+              config.boot.kernelPackages.kernel.kernelAtLeast "7.3.6"
+              && !lib.any (p: lib.hasSuffix "/compat-7.3.6.patch" (toString p)) (prevAttrs.patches or [ ])
+            ) ./bcachefs-compat-7.3.6.patch
+            ++ [ ./bcachefs-linux-7.4.patch ];
+        });
+
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
@@ -68,6 +86,13 @@
       "LC_TIME"
     ] (locale: "en_US.UTF-8");
   };
+
+  #i18n.inputMethod = {
+  #  enabled = "ibus";
+  #  ibus.engines = [ pkgs.ibus-handwrite-chinese ];
+  #};
+
+  #services.udev.packages = [ pkgs.ibus-handwrite-chinese ];
 
   nixpkgs.overlays = [
     (import (
@@ -157,12 +182,12 @@
     };
 
     # BitTorrent daemon with an HTTP API and web UI on localhost:3030
-    rqbit = {
-      enable = true;
-      user = "yiyu";
-      group = "users";
-      downloadDir = "/home/yiyu/Downloads";
-    };
+    #rqbit = {
+    #  enable = true;
+    #  user = "yiyu";
+    #  group = "users";
+    #  downloadDir = "/home/yiyu/Downloads";
+    #};
 
     keyd = {
       enable = true;
@@ -233,6 +258,7 @@
     isNormalUser = true;
     description = "Yiyu Zhou";
     extraGroups = [
+      "input"
       "wheel"
       "video"
       "networkmanager"
@@ -268,7 +294,7 @@
     nixos-facter
 
     # typesetting
-    tectonic
+    #tectonic
     texlab
     lilypond-unstable-with-fonts
     pandoc

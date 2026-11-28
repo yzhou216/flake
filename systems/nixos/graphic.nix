@@ -6,7 +6,7 @@
     tdf
     digital
     musescore
-    libreoffice
+    #libreoffice
     prismlauncher
     lutris
     anki
@@ -15,7 +15,7 @@
     tor-browser
     mpv
     signal-desktop
-    gurk-rs
+    #gurk-rs
 
     # Android
     android-tools
@@ -53,6 +53,9 @@
       enable = true;
       package = pkgs.librewolf;
       nativeMessagingHosts.packages = [ pkgs.ff2mpv-rust ];
+
+      # Keep the t3code login across restarts
+      policies.Cookies.Allow = [ "http://localhost:3773" ];
     };
 
     thunderbird.enable = true;
