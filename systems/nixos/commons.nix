@@ -28,8 +28,7 @@
   zramSwap.enable = true;
 
   networking = {
-    # Use iwd as the IEEE 802.11 backend for NetworkManager
-    networkmanager.wifi.backend = "iwd";
+    # Wi-Fi through iwd on its own, with dhcpcd for the addresses
     wireless.iwd = {
       enable = true;
       settings = {
@@ -41,17 +40,6 @@
 
     # Use nftables as the backend instead of iptables
     nftables.enable = true;
-    firewall = {
-      enable = true;
-      package = pkgs.nftables;
-      # Open ports in the firewall
-      #allowedTCPPorts = [ ... ];
-      #allowedUDPPorts = [ ... ];
-    };
-
-    # Network proxy
-    #proxy.default = "http://user:password@proxy:port/";
-    #proxy.noProxy = "127.0.0.1,localhost,internal.domain";
   };
 
   # Internationalisation properties.
@@ -183,30 +171,25 @@
     mode = "0755";
   };
 
-  # Passphrase-less SSH key for t3code, which fetches at boot before login and
-  # so must not prompt through gpg-agent while the GNOME keyring is locked
-  systemd.user.services.t3code.environment.GIT_SSH_COMMAND =
-    "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";
-
-  # Unattended retry mode of Claude Code, in which t3code sessions wait out a
-  # usage limit until it resets instead of failing the turn
   systemd.user.services.t3code.environment = {
+    # Passphrase-less SSH key for t3code, which fetches at boot before login
+    # and so must not prompt through gpg-agent while the GNOME keyring is locked
+    GIT_SSH_COMMAND = "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";
+
+    # Unattended retry mode of Claude Code, in which t3code sessions wait out a
+    # usage limit until it resets instead of failing the turn
     CLAUDE_CODE_RETRY_WATCHDOG = "1";
     # Cover the 5-hour window, but keep a weekly limit from stalling for days
     CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS = toString (6 * 60 * 60 * 1000);
   };
 
   hardware = {
-    bluetooth = {
-      enable = true;
-      powerOnBoot = true;
-    };
+    bluetooth.enable = true;
     acpilight.enable = true;
   };
 
   security = {
     # Use sudo-rs and doas instead of sudo
-    sudo.enable = false;
     sudo-rs = {
       enable = true;
       extraConfig = ''
@@ -235,7 +218,6 @@
     extraGroups = [
       "wheel"
       "video"
-      "networkmanager"
       "podman"
     ];
 
@@ -304,11 +286,5 @@
     };
 
     nix-index.enable = true;
-
-    /*
-      Some programs need SUID wrappers, can be configured further or
-      are started in user sessions.
-    */
-    #mtr.enable = true;
   };
 }
