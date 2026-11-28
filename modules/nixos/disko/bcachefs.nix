@@ -41,7 +41,6 @@
             content = {
               type = "bcachefs";
               filesystem = "mounted_subvolumes";
-              label = "group_a.root";
             };
           };
         };
