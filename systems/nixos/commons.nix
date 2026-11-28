@@ -65,7 +65,7 @@
       }
     ))
 
-    (final: prev: {
+    (_: prev: {
       emacs-git = prev.emacs-git.overrideAttrs (
         _: prevAttrs: {
           src = builtins.fetchGit {
@@ -75,12 +75,6 @@
 
           # Keep RET from being refilled away by `refill-mode' in Org
           patches = (prevAttrs.patches or [ ]) ++ [ ./emacs-refill-newline.patch ];
-        }
-      );
-
-      emacs-unstable = prev.emacs-unstable.overrideAttrs (
-        _: _: {
-          src = final.emacs-git.src;
         }
       );
     })
