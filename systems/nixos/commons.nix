@@ -183,6 +183,11 @@
     mode = "0755";
   };
 
+  # Passphrase-less SSH key for t3code, which fetches at boot before login and
+  # so must not prompt through gpg-agent while the GNOME keyring is locked
+  systemd.services.t3code.environment.GIT_SSH_COMMAND =
+    "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";
+
   hardware = {
     bluetooth = {
       enable = true;
