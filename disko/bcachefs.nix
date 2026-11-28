@@ -77,15 +77,12 @@
           ];
         };
 
-        "@home/yiyu".mountOptions = [
-          "noatime"
-          "discard"
-        ];
-
-        "@home/yiyu/.snapshots".mountOptions = [
-          "noatime"
-          "discard"
-        ];
+        /*
+          Unmounted subvolumes take no mount options.  `.snapshots` is
+          where snapper keeps the snapshots of `/home/yiyu`.
+        */
+        "@home/yiyu" = { };
+        "@home/yiyu/.snapshots" = { };
       };
     };
   };
