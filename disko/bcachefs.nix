@@ -1,5 +1,7 @@
 { lib, ... }:
 {
+  imports = [ ./bcachefs-image-builder.nix ];
+
   disko.devices = {
     disk.disk1 = {
       device = lib.mkDefault "/dev/nvme0n1";
