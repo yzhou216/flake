@@ -91,7 +91,7 @@
                 if builtins.pathExists report then
                   report
                 else
-                  throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./facter.json`?";
+                  throw "machines/nixos/facter/${name}.json is missing from the flake source; run nixos-anywhere with `--generate-hardware-config nixos-facter machines/nixos/facter/${name}.json` and `git add` the report";
             }
             disko.nixosModules.disko
             ./machines/nixos/${name}.nix
