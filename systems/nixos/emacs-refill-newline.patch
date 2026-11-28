@@ -1,0 +1,82 @@
+refill: keep newlines inserted by commands that call `newline'
+
+Refill mode only keeps a newline it has just seen inserted when the
+command is one of a fixed set of newline commands, such as `newline'
+and `newline-and-indent'.  Other commands that insert the newline by
+calling `newline', such as `org-return' on RET in Org mode and
+`electric-newline-and-maybe-indent' on C-j, fall through to the
+default case, which refills the whole paragraph and removes the
+newline.
+
+Note newlines self-inserted during a command from
+`post-self-insert-hook', and handle such commands like `newline'.
+Also remove `refill-pre-command-function' from `pre-command-hook'
+when the mode is turned off.
+
+Local patch for this system; not intended for upstream submission.
+
+diff --git a/lisp/textmodes/refill.el b/lisp/textmodes/refill.el
+index 765e2d5..f960499 100644
+--- a/lisp/textmodes/refill.el
++++ b/lisp/textmodes/refill.el
+@@ -152,11 +152,24 @@ ensures refilling is only done once per command that causes a change,
+ regardless of the number of after-change calls from commands doing
+ complex processing.")
+ 
++(defvar-local refill-newline-inserted nil
++  "Non-nil if the current command self-inserted a newline.
++Set by `refill-post-self-insert-function' in `post-self-insert-hook'
++and unset by `refill-pre-command-function' in `pre-command-hook'.
++This lets `refill-post-command-function' recognize commands that
++insert a newline by calling `newline', such as `org-return', in
++addition to the newline commands it knows by name.")
++
+ (defun refill-after-change-function (_beg end _len)
+   "Set `refill-doit'.  Used by `after-change-functions'."
+   (unless undo-in-progress
+     (setq refill-doit end)))
+ 
++(defun refill-post-self-insert-function ()
++  "Set `refill-newline-inserted'.  Used by `post-self-insert-hook'."
++  (when (eq last-command-event ?\n)
++    (setq refill-newline-inserted t)))
++
+ (defun refill-post-command-function ()
+   "Post-command function to do refilling (conditionally)."
+   (when refill-doit ; there was a change
+@@ -174,7 +187,9 @@ complex processing.")
+ 	 (setq refill-doit nil)))
+       ((or 'quoted-insert 'fill-paragraph 'fill-region) nil)
+       ((or 'newline 'newline-and-indent 'open-line 'indent-new-comment-line
+-           'default-indent-new-line 'reindent-then-newline-and-indent)
++           'default-indent-new-line 'reindent-then-newline-and-indent
++           ;; Commands such as `org-return' that call `newline'.
++           (guard refill-newline-inserted))
+        ;; Don't zap what was just inserted.
+        (save-excursion
+ 	 (beginning-of-line)		; for newline-and-indent
+@@ -194,6 +209,7 @@ complex processing.")
+ 
+ (defun refill-pre-command-function ()
+   "Pre-command function to do refilling (conditionally)."
++  (setq refill-newline-inserted nil)
+   (when (and refill-doit (not (eq this-command 'self-insert-command)))
+     ;; A previous setting of `refill-doit' didn't result in a refill,
+     ;; because it was a self-insert-command.  Since the next command is
+@@ -230,6 +246,7 @@ For true \"word wrap\" behavior, use `visual-line-mode' instead."
+ 	(add-hook 'after-change-functions #'refill-after-change-function nil t)
+ 	(add-hook 'post-command-hook #'refill-post-command-function nil t)
+ 	(add-hook 'pre-command-hook #'refill-pre-command-function nil t)
++	(add-hook 'post-self-insert-hook #'refill-post-self-insert-function nil t)
+         (setq-local refill-saved-state
+                     (mapcar (lambda (s) (cons s (symbol-value s)))
+                             '(fill-paragraph-function auto-fill-function)))
+@@ -246,6 +263,8 @@ For true \"word wrap\" behavior, use `visual-line-mode' instead."
+ 	(auto-fill-mode -1))
+     (remove-hook 'after-change-functions #'refill-after-change-function t)
+     (remove-hook 'post-command-hook #'refill-post-command-function t)
++    (remove-hook 'pre-command-hook #'refill-pre-command-function t)
++    (remove-hook 'post-self-insert-hook #'refill-post-self-insert-function t)
+     (kill-local-variable 'backward-delete-char-untabify-method)))
+ 
+ (provide 'refill)
