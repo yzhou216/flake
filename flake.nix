@@ -225,6 +225,14 @@
       checks = {
         # Fails on each file that `nix fmt` would change
         x86_64-linux.treefmt = treefmt.x86_64-linux.config.build.check self;
+
+        /*
+          Each nix-darwin configuration is a check too, since
+          `nix flake check` ignores `darwinConfigurations`.  It builds
+          them on aarch64-darwin, and evaluates them on other
+          platforms with `--all-systems`.
+        */
+        aarch64-darwin = builtins.mapAttrs (_: host: host.system) self.darwinConfigurations;
       };
     };
 }
