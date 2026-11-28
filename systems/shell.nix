@@ -32,7 +32,7 @@ in
     // (
       if stdenv.hostPlatform.isLinux then
         { promptInit = bashPrompt; }
-      else if stdenv.isDarwin then
+      else if stdenv.hostPlatform.isDarwin then
         { interactiveShellInit = bashPrompt; }
       else
         { }
