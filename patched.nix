@@ -7,7 +7,12 @@
   TODO: remove each pull request once it is merged, and this file once
   none are left.
 */
-{ nixpkgs, darwin, ... }:
+{
+  nixpkgs,
+  disko,
+  darwin,
+  ...
+}:
 let
   /*
     The patched trees are imported during evaluation, so patch them with
@@ -77,6 +82,25 @@ rec {
         modules = args.modules ++ [ { config.nixpkgs.flake.source = nixpkgs-patched.outPath; } ];
       }
     );
+
+  /*
+    This is disko, at the commit that flake.lock pins, with the pull
+    requests below applied.  The NixOS machines import the disko module
+    from the patched tree, which is also built before evaluation.
+
+    TODO: go back to `disko.nixosModules.disko` once no pull requests
+    are left.
+  */
+  disko-patched = applyPullRequests {
+    name = "disko-patched";
+    src = disko;
+    pullRequests = [
+      # lib/types/bcachefs_filesystem: detect unlocked single-device filesystems
+      "https://github.com/nix-community/disko/pull/1316"
+      # lib/types/bcachefs: format devices without a label
+      "https://github.com/nix-community/disko/pull/1317"
+    ];
+  };
 
   /*
     This is nix-darwin, at the commit that flake.lock pins, with the
