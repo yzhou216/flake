@@ -68,7 +68,7 @@
     vscode-langservers-extracted
 
     # SQL
-    sqlite
+    sqlite-interactive
     sqls
 
     # Markdown
