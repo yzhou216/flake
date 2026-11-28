@@ -188,6 +188,14 @@
   systemd.services.t3code.environment.GIT_SSH_COMMAND =
     "ssh -i /home/yiyu/.ssh/id_ed25519_t3code -o IdentitiesOnly=yes -o IdentityAgent=none";
 
+  # Unattended retry mode of Claude Code, in which t3code sessions wait out a
+  # usage limit until it resets instead of failing the turn
+  systemd.services.t3code.environment = {
+    CLAUDE_CODE_RETRY_WATCHDOG = "1";
+    # Cover the 5-hour window, but keep a weekly limit from stalling for days
+    CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS = toString (6 * 60 * 60 * 1000);
+  };
+
   hardware = {
     bluetooth = {
       enable = true;
