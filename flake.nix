@@ -69,10 +69,15 @@
     }@inputs:
     let
       inherit (import ./patched.nix inputs) nixosSystem-patched;
-    in
-    {
-      nixosConfigurations = {
-        galago = nixosSystem-patched {
+
+      /*
+        Build the NixOS system of the machine in
+        machines/nixos/<name>.nix, with the hardware report that
+        nixos-facter wrote for it in machines/nixos/facter/<name>.json.
+      */
+      mkNixos =
+        name:
+        nixosSystem-patched {
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
@@ -80,15 +85,57 @@
             nixos-facter-modules.nixosModules.facter
             {
               config.facter.reportPath =
-                if builtins.pathExists ./machines/nixos/facter/galago.json then
-                  ./machines/nixos/facter/galago.json
+                let
+                  report = ./machines/nixos/facter/${name}.json;
+                in
+                if builtins.pathExists report then
+                  report
                 else
                   throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./facter.json`?";
             }
             disko.nixosModules.disko
-            ./machines/nixos/galago.nix
+            ./machines/nixos/${name}.nix
           ];
         };
+
+      /*
+        Build the Darwin system of the machine in
+        machines/darwin/<name>.nix, with Homebrew and its taps managed
+        by nix-homebrew for the primary user that the machine sets.
+      */
+      mkDarwin =
+        name:
+        darwin.lib.darwinSystem {
+          system = "aarch64-darwin";
+          modules = [
+            mac-app-util.darwinModules.default
+            nix-homebrew.darwinModules.nix-homebrew
+            (
+              { config, ... }:
+              {
+                nix-homebrew = {
+                  enable = true;
+                  enableRosetta = true;
+                  user = config.system.primaryUser;
+                  taps = {
+                    "homebrew/homebrew-core" = inputs.homebrew-core;
+                    "homebrew/homebrew-cask" = inputs.homebrew-cask;
+                    "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
+                  };
+
+                  # Enable fully-declarative tap management
+                  # Taps can no longer be added imperatively with `brew tap`
+                  mutableTaps = false;
+                };
+              }
+            )
+            ./machines/darwin/${name}.nix
+          ];
+        };
+    in
+    {
+      nixosConfigurations = {
+        galago = mkNixos "galago";
 
         /*
           When testing out in an VM, `$ nixos-rebuild build-vm --flake
@@ -103,23 +150,7 @@
           bcachefs/swap layout:
           `$ nix build .#nixosConfigurations.router.config.system.build.vmWithDisko --impure`
         */
-        router = nixosSystem-patched {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs; };
-          modules = [
-            nix-flatpak.nixosModules.nix-flatpak
-            nixos-facter-modules.nixosModules.facter
-            {
-              config.facter.reportPath =
-                if builtins.pathExists ./machines/nixos/facter/router.json then
-                  ./machines/nixos/facter/router.json
-                else
-                  throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./facter.json`?";
-            }
-            disko.nixosModules.disko
-            ./machines/nixos/router.nix
-          ];
-        };
+        router = mkNixos "router";
 
         # nix build .#nixosConfigurations.bcachefs-iso.config.system.build.isoImage
         bcachefs-iso = nixpkgs.lib.nixosSystem {
@@ -140,80 +171,14 @@
         let
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
           profiles = openwrt-imagebuilder.lib.profiles { inherit pkgs; };
-          config = profiles.identifyProfile "avm_fritz7412" // {
-            # Packages to include in the image instead of installing them later
-            packages = [ "tcpdump" ];
-
-            disabledServices = [ "dnsmasq" ];
-
-            /*
-              Files to include in the image.  UCI configuration is set
-              with a uci-defaults script, as the OpenWrt Image Builder
-              documentation recommends.
-            */
-            files = pkgs.runCommand "image-files" { } ''
-              mkdir -p $out/etc/uci-defaults
-              cat > $out/etc/uci-defaults/99-custom <<EOF
-              uci -q batch << EOI
-              set system.@system[0].hostname='testap'
-              commit
-              EOI
-              EOF
-            '';
-          };
         in
-        openwrt-imagebuilder.lib.build config;
+        openwrt-imagebuilder.lib.build (
+          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; }
+        );
 
       darwinConfigurations = {
-        iris = darwin.lib.darwinSystem {
-          system = "aarch64-darwin";
-          modules = [
-            mac-app-util.darwinModules.default
-            nix-homebrew.darwinModules.nix-homebrew
-            {
-              nix-homebrew = {
-                enable = true;
-                enableRosetta = true;
-                user = "iris";
-                taps = {
-                  "homebrew/homebrew-core" = inputs.homebrew-core;
-                  "homebrew/homebrew-cask" = inputs.homebrew-cask;
-                  "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
-                };
-
-                # Enable fully-declarative tap management
-                # Taps can no longer be added imperatively with `brew tap`
-                mutableTaps = false;
-              };
-            }
-            ./machines/darwin/iris.nix
-          ];
-        };
-
-        lexi = darwin.lib.darwinSystem {
-          system = "aarch64-darwin";
-          modules = [
-            mac-app-util.darwinModules.default
-            nix-homebrew.darwinModules.nix-homebrew
-            {
-              nix-homebrew = {
-                enable = true;
-                enableRosetta = true;
-                user = "lexi";
-                taps = {
-                  "homebrew/homebrew-core" = inputs.homebrew-core;
-                  "homebrew/homebrew-cask" = inputs.homebrew-cask;
-                  "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
-                };
-
-                # Enable fully-declarative tap management
-                # Taps can no longer be added imperatively with `brew tap`
-                mutableTaps = false;
-              };
-            }
-            ./machines/darwin/lexi.nix
-          ];
-        };
+        iris = mkDarwin "iris";
+        lexi = mkDarwin "lexi";
       };
     };
 }
