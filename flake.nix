@@ -75,11 +75,11 @@
         Build the NixOS system of the machine in
         machines/nixos/<name>.nix, with the hardware report that
         nixos-facter wrote for it in machines/nixos/facter/<name>.json.
+        The facter module sets nixpkgs.hostPlatform from the report.
       */
       mkNixos =
         name:
         nixosSystem-patched {
-          system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
             nix-flatpak.nixosModules.nix-flatpak
@@ -107,8 +107,8 @@
       mkDarwin =
         name:
         darwin.lib.darwinSystem {
-          system = "aarch64-darwin";
           modules = [
+            { nixpkgs.hostPlatform = "aarch64-darwin"; }
             mac-app-util.darwinModules.default
             nix-homebrew.darwinModules.nix-homebrew
             (
@@ -159,8 +159,8 @@
 
         # nix build .#nixosConfigurations.bcachefs-iso.config.system.build.isoImage
         bcachefs-iso = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
           modules = [
+            { nixpkgs.hostPlatform = "x86_64-linux"; }
             "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal-new-kernel-no-zfs.nix"
             ./machines/nixos/bcachefs-iso.nix
           ];
