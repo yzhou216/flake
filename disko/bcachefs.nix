@@ -57,24 +57,17 @@
           mountOptions = [
             "verbose"
             "noatime"
-            "discard"
           ];
         };
 
         "@nix" = {
           mountpoint = "/nix";
-          mountOptions = [
-            "noatime"
-            "discard"
-          ];
+          mountOptions = [ "noatime" ];
         };
 
         "@home" = {
           mountpoint = "/home";
-          mountOptions = [
-            "noatime"
-            "discard"
-          ];
+          mountOptions = [ "noatime" ];
         };
 
         /*
