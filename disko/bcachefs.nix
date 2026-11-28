@@ -83,7 +83,37 @@
         */
         "@home/yiyu" = { };
         "@home/yiyu/.snapshots" = { };
+
+        /*
+          Snapshots leave nested subvolumes out, so directories whose
+          contents come and go would otherwise hold deleted files on
+          disk for as long as snapper keeps a snapshot of them.
+        */
+        "@home/yiyu/Downloads" = { };
+        "@home/yiyu/.cache" = { };
+        "@home/yiyu/.local/share/containers" = { };
       };
     };
   };
+
+  /*
+    disko creates the nested subvolumes, and the directories above them,
+    owned by root.  Hand them to their user; `Downloads` is handed over
+    by the rule for rqbit.
+  */
+  systemd.tmpfiles.settings."10-home-subvolumes" =
+    lib.genAttrs
+      [
+        "/home/yiyu/.cache"
+        "/home/yiyu/.local"
+        "/home/yiyu/.local/share"
+        "/home/yiyu/.local/share/containers"
+      ]
+      (_: {
+        d = {
+          user = "yiyu";
+          group = "users";
+          mode = "0700";
+        };
+      });
 }
