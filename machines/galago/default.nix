@@ -3,7 +3,7 @@
   imports = [
     ../../modules/nixos/tty
     ../../modules/nixos/graphic
-    ../../modules/nixos/disko/bcachefs.nix
+    ../../modules/nixos/disko/bcachefs-encrypted.nix
   ];
 
   hardware.system76.enableAll = true;
