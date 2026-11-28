@@ -53,6 +53,15 @@
       enable = true;
       package = pkgs.librewolf;
       nativeMessagingHosts.packages = [ pkgs.ff2mpv-rust ];
+
+      /*
+        Keep the t3code sign-in across restarts, since LibreWolf clears
+        site data on exit.
+
+        TODO: remove once the t3code module does this, as suggested in
+        https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4726521687
+      */
+      policies.Cookies.Allow = [ "http://localhost:3773" ];
     };
 
     thunderbird.enable = true;
