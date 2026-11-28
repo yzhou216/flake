@@ -67,7 +67,7 @@
       "LC_PAPER"
       "LC_TELEPHONE"
       "LC_TIME"
-    ] (locale: "en_US.UTF-8");
+    ] (_: "en_US.UTF-8");
   };
 
   nixpkgs.overlays = [

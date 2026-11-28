@@ -63,9 +63,6 @@
       disko,
       openwrt-imagebuilder,
       nix-homebrew,
-      homebrew-bundle,
-      homebrew-core,
-      homebrew-cask,
       mac-app-util,
       ...
     }@inputs:
