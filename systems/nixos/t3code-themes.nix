@@ -32,6 +32,6 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
-    systemd.services.t3code.serviceConfig.ExecStartPre = [ "${installThemes}" ];
+    systemd.user.services.t3code.serviceConfig.ExecStartPre = [ "${installThemes}" ];
   };
 }
