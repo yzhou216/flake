@@ -52,6 +52,12 @@
       ];
 
       subvolumes = {
+        /*
+          Without `noatime`, reading a file updates the access time in
+          its inode, and each snapshot keeps the inode as it was.
+          Unlike the options of bcachefs itself, which apply to the
+          whole filesystem, `noatime` applies to each mount on its own.
+        */
         "@" = {
           mountpoint = "/";
           mountOptions = [ "noatime" ];
