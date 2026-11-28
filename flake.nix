@@ -127,6 +127,32 @@
             modules = args.modules ++ [ { config.nixpkgs.flake.source = nixpkgs-patched.outPath; } ];
           }
         );
+
+      /*
+        The disko module with commits from open pull requests applied
+        on top, the same way as nixpkgs-patched.
+
+        TODO: remove the patch of each pull request once it is merged,
+        and go back to `disko.nixosModules.disko` once none are left.
+      */
+      disko-patched =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        pkgs.applyPatches {
+          name = "disko-patched";
+          src = disko;
+          patches = [
+            # https://github.com/nix-community/disko/pull/1316
+            # lib/types/bcachefs_filesystem: detect unlocked single-device filesystems
+            (pkgs.fetchpatch {
+              url = "https://github.com/nix-community/disko/commit/05de82a024b98ea12446d2cf022c041237dd9eec.patch";
+              # Its example and test do not apply to the pinned disko
+              includes = [ "lib/types/bcachefs_filesystem.nix" ];
+              hash = "sha256-Nn90oF9sgP4Snc3yE3+t5JHkh/v8xmottPpoZEQ2sv8=";
+            })
+          ];
+        };
     in
     {
       nixosConfigurations = {
@@ -143,7 +169,7 @@
                 else
                   throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./facter.json`?";
             }
-            disko.nixosModules.disko
+            "${disko-patched}/module.nix"
             ./machines/nixos/galago.nix
           ];
         };
@@ -174,7 +200,7 @@
                 else
                   throw "Have you forgotten to run nixos-anywhere with `--generate-hardware-config nixos-facter ./facter.json`?";
             }
-            disko.nixosModules.disko
+            "${disko-patched}/module.nix"
             ./machines/nixos/router.nix
           ];
         };
