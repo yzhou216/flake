@@ -54,10 +54,7 @@
       subvolumes = {
         "@" = {
           mountpoint = "/";
-          mountOptions = [
-            "verbose"
-            "noatime"
-          ];
+          mountOptions = [ "noatime" ];
         };
 
         "@nix" = {
