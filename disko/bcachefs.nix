@@ -21,6 +21,8 @@
               type = "filesystem";
               format = "vfat";
               mountpoint = "/boot";
+              # Keep the random seed of systemd-boot from other users
+              mountOptions = [ "umask=0077" ];
             };
           };
           plainSwap = {
