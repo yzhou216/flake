@@ -91,6 +91,9 @@
     };
   };
 
+  # Verify the checksums of all data once a month
+  services.bcachefs.autoScrub.enable = true;
+
   /*
     disko creates the nested subvolumes, and the directories above them,
     owned by root.  Hand them to their user; `Downloads` is handed over
