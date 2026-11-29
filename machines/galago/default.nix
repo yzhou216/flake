@@ -1,8 +1,8 @@
 { ... }:
 {
   imports = [
-    ../../systems/nixos/graphic.nix
-    ../../disko/bcachefs.nix
+    ../../modules/nixos/graphic.nix
+    ../../modules/nixos/disko/bcachefs.nix
   ];
 
   hardware.system76.enableAll = true;

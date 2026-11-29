@@ -1,6 +1,6 @@
 { ... }:
 {
-  imports = [ ../../systems/darwin/default.nix ];
+  imports = [ ../../modules/darwin ];
 
   system.primaryUser = "iris";
   networking.hostName = "m1";
