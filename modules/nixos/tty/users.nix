@@ -5,7 +5,6 @@
     description = "Yiyu Zhou";
     extraGroups = [
       "wheel"
-      "video"
       "podman"
     ];
 
