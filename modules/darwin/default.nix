@@ -12,15 +12,8 @@ in
   imports = [
     ../nix.nix
     ../nixpkgs.nix
-    ../shell.nix
-    ../dev.nix
-    ../vc.nix
-    ../editors.nix
-    ../man.nix
-    ../t3code.nix
+    ../workstation
   ];
-
-  programs.tmux.enable = true;
 
   environment = {
     shells = with pkgs; [ bash ];
@@ -30,29 +23,10 @@ in
       alacritty-graphics
       jankyborders
 
-      readline
-      tree
-      zstd
-      skim
-      ffmpeg
-
-      # network
-      wget
-      sshfs
-      dumbpipe
-      miniserve
-
-      # spell checker
-      aspell
-      aspellDicts.en
-
       # NixOS
-      nixos-anywhere
       #nixos-facter
 
-      # TeX
-      tectonic
-      texlab
+      # typesetting
       #lilypond-unstable-with-fonts
 
       # graphics
