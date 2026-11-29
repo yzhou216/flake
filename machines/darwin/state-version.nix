@@ -10,5 +10,5 @@
      on
      https://nix-darwin.github.io/nix-darwin/manual/index.html#opt-system.stateVersion).
   */
-  system.stateVersion = 4; # Did you read the comment?
+  system.stateVersion = 7; # Did you read the comment?
 }
