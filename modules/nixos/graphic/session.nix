@@ -1,5 +1,8 @@
 { pkgs, ... }:
 {
+  # Graphics stack of nixos-facter-modules, which tty turns off
+  facter.detected.graphics.enable = true;
+
   environment.systemPackages = with pkgs; [
     # Theming
     adwaita-icon-theme
