@@ -18,10 +18,6 @@
     cmake
     libtool
 
-    # manuals
-    man-pages
-    man-pages-posix
-
     # C
     libclang
     bear

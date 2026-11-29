@@ -7,11 +7,7 @@
   imports = [
     ../nix.nix
     ../nixpkgs.nix
-    ../shell.nix
-    ../dev.nix
-    ../vc.nix
-    ../editors.nix
-    ../man.nix
+    ../workstation
     ./t3code-themes.nix
   ];
 
@@ -219,33 +215,16 @@
     hashedPassword = "$6$yM8t/1VCAl66Y7XD$dmvt7Xq6iGLU3uJ9lcpUvr/7PZxt7IzYsoZbm4s42pejndU4IAMW4YbP4JcQK5KxI5DzSwLjPFCYY/OETznnO1";
   };
 
+  documentation.dev.enable = true;
+
   environment.systemPackages = with pkgs; [
-    readline
-    tree
-    zstd
-    skim
-    ffmpeg
-
-    # network
-    wget
-    sshfs
-    dumbpipe
-    miniserve
-
-    # spell checker
-    aspell
-    aspellDicts.en
-
     # manuals
     linux-manual
 
     # NixOS
-    nixos-anywhere
     nixos-facter
 
     # typesetting
-    tectonic
-    texlab
     lilypond-unstable-with-fonts
     pandoc
   ];
@@ -263,7 +242,6 @@
     };
 
     neovim.enable = true;
-    tmux.enable = true;
 
     htop = {
       enable = true;
