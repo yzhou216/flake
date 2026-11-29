@@ -149,7 +149,7 @@
           `system.build.vm`, which boots a blank root disk image and
           ignores the disko layout entirely (no bcachefs partitions,
           no swap, and no mounted subvolumes).  It also fails pure
-          evaluation, because systems/nixos/commons.nix fetches
+          evaluation, because modules/nixos/commons.nix fetches
           emacs-overlay and Emacs from master without pinned hashes.
           Instead, build a VM backed by a real disko image, which boots
           the actual bcachefs and swap layout:
