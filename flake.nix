@@ -71,10 +71,10 @@
       inherit (import ./patched.nix inputs) nixosSystem-patched darwinSystem-patched;
 
       /*
-        Build the NixOS system of the machine in
-        machines/nixos/<name>.nix, with the hardware report that
-        nixos-facter wrote for it in machines/nixos/facter/<name>.json.
-        The facter module sets nixpkgs.hostPlatform from the report.
+        Build the NixOS system of the machine in machines/<name>, with
+        the hardware report that nixos-facter wrote for it in
+        machines/<name>/facter.json.  The facter module sets
+        nixpkgs.hostPlatform from the report.
       */
       mkNixos =
         name:
@@ -86,22 +86,22 @@
             {
               config.facter.reportPath =
                 let
-                  report = ./machines/nixos/facter/${name}.json;
+                  report = ./machines/${name}/facter.json;
                 in
                 if builtins.pathExists report then
                   report
                 else
-                  throw "machines/nixos/facter/${name}.json is missing from the flake source; run nixos-anywhere with `--generate-hardware-config nixos-facter machines/nixos/facter/${name}.json` and `git add` the report";
+                  throw "machines/${name}/facter.json is missing from the flake source; run nixos-anywhere with `--generate-hardware-config nixos-facter machines/${name}/facter.json` and `git add` the report";
             }
             disko.nixosModules.disko
-            ./machines/nixos/${name}.nix
+            ./machines/${name}
           ];
         };
 
       /*
-        Build the Darwin system of the machine in
-        machines/darwin/<name>.nix, with Homebrew and its taps managed
-        by nix-homebrew for the primary user that the machine sets.
+        Build the Darwin system of the machine in machines/<name>, with
+        Homebrew and its taps managed by nix-homebrew for the primary
+        user that the machine sets.
       */
       mkDarwin =
         name:
@@ -128,7 +128,7 @@
                 };
               }
             )
-            ./machines/darwin/${name}.nix
+            ./machines/${name}
           ];
         };
 
@@ -161,7 +161,7 @@
           modules = [
             { nixpkgs.hostPlatform = "x86_64-linux"; }
             "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal-new-kernel-no-zfs.nix"
-            ./machines/nixos/bcachefs-iso.nix
+            ./machines/bcachefs-iso
           ];
         };
       };
@@ -199,7 +199,7 @@
               pkgs.fetchurl args;
         in
         openwrt-imagebuilder.lib.build (
-          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; } // { inherit fetchurl; }
+          import ./machines/fritzbox-7412 { inherit pkgs profiles; } // { inherit fetchurl; }
         );
 
       darwinConfigurations = {
