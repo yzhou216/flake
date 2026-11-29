@@ -1,7 +1,8 @@
 { ... }:
 {
   imports = [
-    ../../modules/nixos/graphic.nix
+    ../../modules/nixos/tty
+    ../../modules/nixos/graphic
     ../../modules/nixos/disko/bcachefs.nix
   ];
 
