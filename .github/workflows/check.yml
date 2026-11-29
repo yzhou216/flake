@@ -1,0 +1,32 @@
+# Runs `nix flake check` with the inputs that flake.lock pins, Emacs and
+# emacs-overlay from master, the pull requests of patched.nix at their
+# heads, and the OpenWrt package indexes as they are now, on each push
+# and pull request.  It evaluates every NixOS and nix-darwin
+# configuration and package, and checks the formatting, in a few
+# minutes, without building any system.
+name: check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@main
+      - uses: cachix/install-nix-action@master
+        with:
+          extra_nix_config: |
+            # Substitute from the caches that the nixConfig of flake.nix names
+            accept-flake-config = true
+
+      # --all-systems evaluates the checks of aarch64-darwin, which are
+      # the nix-darwin configurations.  --impure lets patched.nix fetch
+      # the current diffs of its pull requests, lets
+      # systems/nixos/commons.nix fetch emacs-overlay and Emacs from master,
+      # and lets flake.nix fetch the current OpenWrt package indexes.
+      - name: Check the flake
+        run: nix flake check --impure --all-systems --keep-going
