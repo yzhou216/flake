@@ -26,7 +26,7 @@ jobs:
       # --all-systems evaluates the checks of aarch64-darwin, which are
       # the nix-darwin configurations.  --impure lets patched.nix fetch
       # the current diffs of its pull requests, lets
-      # systems/nixos/commons.nix fetch emacs-overlay and Emacs from master,
+      # modules/nixos/commons.nix fetch emacs-overlay and Emacs from master,
       # and lets flake.nix fetch the current OpenWrt package indexes.
       - name: Check the flake
         run: nix flake check --impure --all-systems --keep-going

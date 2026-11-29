@@ -1,8 +1,8 @@
 { ... }:
 {
   imports = [
-    ../../systems/nixos/commons.nix
-    ../../disko/bcachefs.nix
+    ../../modules/nixos/commons.nix
+    ../../modules/nixos/disko/bcachefs.nix
   ];
 
   services.dnsmasq.enable = true;

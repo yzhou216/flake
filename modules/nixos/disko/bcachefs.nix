@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  imports = [ ./bcachefs-image-builder.nix ];
+  imports = [ ./image-builder.nix ];
 
   disko.devices = {
     disk.disk1 = {

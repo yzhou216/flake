@@ -24,7 +24,7 @@ jobs:
 
       # Same target as `nixos-rebuild switch --flake . --impure`;
       # `--impure` lets patched.nix fetch the current diffs of its pull
-      # requests, and systems/nixos/commons.nix fetch emacs-overlay and
+      # requests, and modules/nixos/commons.nix fetch emacs-overlay and
       # Emacs from master.
       # `--keep-going` builds the rest if one package fails, and
       # cachix's daemon pushes each successful path as it builds.
