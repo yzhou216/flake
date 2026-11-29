@@ -169,9 +169,31 @@
         let
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
           profiles = openwrt-imagebuilder.lib.profiles { inherit pkgs; };
+
+          /*
+            The openwrt-imagebuilder input pins the hashes of the OpenWrt
+            package indexes, which change every day or two while a
+            release is maintained.  Fetch the indexes as they are now
+            instead, which needs --impure.  The library passes the
+            pinned hash of an index as `hash`, and that of a package or
+            of the Image Builder archive as `sha256`.  The packages take
+            their hashes from the indexes as fetched, and the archive of
+            a release does not change, so both keep theirs.  The library
+            reads the name of what fetchurl returns, so an index comes
+            with its name.
+          */
+          fetchurl =
+            args:
+            if args ? hash then
+              {
+                inherit (args) name;
+                outPath = builtins.fetchurl { inherit (args) url name; };
+              }
+            else
+              pkgs.fetchurl args;
         in
         openwrt-imagebuilder.lib.build (
-          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; }
+          import ./machines/openwrt/fritzbox-7412.nix { inherit pkgs profiles; } // { inherit fetchurl; }
         );
 
       darwinConfigurations = {
