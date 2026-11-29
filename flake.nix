@@ -52,6 +52,11 @@
     };
 
     mac-app-util.url = "github:hraban/mac-app-util";
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -64,6 +69,7 @@
       openwrt-imagebuilder,
       nix-homebrew,
       mac-app-util,
+      treefmt-nix,
       ...
     }@inputs:
     let
@@ -131,6 +137,12 @@
             ./machines/darwin/${name}.nix
           ];
         };
+
+      # Formatters of treefmt.nix, for each platform of the machines
+      treefmt = nixpkgs.lib.genAttrs [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ] (system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix);
     in
     {
       nixosConfigurations = {
@@ -199,6 +211,19 @@
       darwinConfigurations = {
         iris = mkDarwin "iris";
         lexi = mkDarwin "lexi";
+      };
+
+      # nix fmt
+      formatter = builtins.mapAttrs (_: eval: eval.config.build.wrapper) treefmt;
+
+      /*
+        `nix flake check` builds these checks, in addition to evaluating
+        the NixOS configurations and the packages, which it does on its
+        own.
+      */
+      checks = {
+        # Fails on each file that `nix fmt` would change
+        x86_64-linux.treefmt = treefmt.x86_64-linux.config.build.check self;
       };
     };
 }

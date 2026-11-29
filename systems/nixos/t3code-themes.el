@@ -2,9 +2,10 @@
 
 ;;; Commentary:
 
-;; Write one t3code theme file per Modus Vivendi variant into OUTPUT-DIR,
-;; mapping each t3code color role to an entry of the Modus palette.  Run it
-;; as `emacs -Q --batch -l t3code-themes.el OUTPUT-DIR'.
+;; Write one t3code theme file per Modus Vivendi variant into
+;; OUTPUT-DIR, mapping each t3code color role to an entry of the Modus
+;; palette.  Run it as `emacs -Q --batch -l t3code-themes.el
+;; OUTPUT-DIR'.
 
 ;;; Code:
 
@@ -19,7 +20,7 @@
   "Modus themes to export, paired with their t3code display names.")
 
 (defconst t3code-themes-roles
-  '(;; Window frame and toolbar
+  '( ;; Window frame and toolbar
     (canvas . bg-main)
     (chrome . bg-main)
     (toolbar . bg-main)
@@ -93,26 +94,33 @@
 
 (defun t3code-themes-palette (theme)
   "Return the default palette of THEME without user overrides."
-  (symbol-value (plist-get (get theme 'theme-properties) :modus-core-palette)))
+  (symbol-value
+   (plist-get (get theme 'theme-properties) :modus-core-palette)))
 
 (defun t3code-themes-file (theme name)
   "Return the t3code theme file for Modus THEME, displayed as NAME."
   (let ((palette (t3code-themes-palette theme)))
     `((version . 1)
-      (name . ,name)
-      (appearance . "dark")
-      (colors . ,(mapcar
-                  (lambda (role)
-                    (cons (car role)
-                          (modus-themes-retrieve-palette-value (cdr role) palette)))
-                  t3code-themes-roles)))))
+      (name . ,name) (appearance . "dark")
+      (colors
+       .
+       ,(mapcar
+         (lambda (role)
+           (cons
+            (car role)
+            (modus-themes-retrieve-palette-value (cdr role) palette)))
+         t3code-themes-roles)))))
 
 (let ((dir (file-name-as-directory (car command-line-args-left))))
   (make-directory dir t)
   (dolist (variant t3code-themes-variants)
     (load-theme (car variant) t t)
-    (with-temp-file (expand-file-name (format "%s.json" (car variant)) dir)
+    (with-temp-file (expand-file-name (format "%s.json" (car variant))
+                                      dir)
       (let ((json-encoding-pretty-print t))
-        (insert (json-encode (t3code-themes-file (car variant) (cdr variant))) "\n")))))
+        (insert
+         (json-encode
+          (t3code-themes-file (car variant) (cdr variant)))
+         "\n")))))
 
 ;;; t3code-themes.el ends here
