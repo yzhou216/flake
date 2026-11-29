@@ -1,0 +1,24 @@
+{
+  imports = [
+    ../../nix.nix
+    ../../nixpkgs.nix
+    ../../workstation
+    ./boot.nix
+    ./locale.nix
+    ./users.nix
+    ./network.nix
+    ./peripherals.nix
+    ./snapshots.nix
+    ./podman.nix
+    ./guix.nix
+    ./rqbit.nix
+    ./gnupg.nix
+    ./nix.nix
+    ./tools.nix
+    ./editors.nix
+    ./version-control.nix
+    ./documentation.nix
+    ./typesetting.nix
+    ./t3code
+  ];
+}
