@@ -17,4 +17,7 @@
   };
 
   services.automatic-timezoned.enable = true;
+
+  # For the polkit rule that lets automatic-timezoned set the time zone
+  security.polkit.enable = true;
 }
