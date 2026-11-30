@@ -3,11 +3,7 @@
     # Wi-Fi through iwd on its own, with dhcpcd for the addresses
     wireless.iwd = {
       enable = true;
-      settings = {
-        General.AddressRandomization = "once";
-        IPv6.Enabled = true;
-        Settings.AutoConnect = true;
-      };
+      settings.General.AddressRandomization = "once";
     };
 
     # Use nftables as the backend instead of iptables
