@@ -3,7 +3,10 @@
   ...
 }:
 {
-  imports = [ ../../modules/nix.nix ];
+  imports = [
+    ../../modules/nix.nix
+    ../../modules/nixos/bcachefs
+  ];
 
   boot.supportedFilesystems.bcachefs = true;
   isoImage.squashfsCompression = "zstd";
