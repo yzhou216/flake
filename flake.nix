@@ -19,7 +19,6 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=master";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
-    nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -57,7 +56,6 @@
       self,
       nixpkgs,
       nix-flatpak,
-      nixos-facter-modules,
       openwrt-imagebuilder,
       nix-homebrew,
       mac-app-util,
@@ -74,7 +72,7 @@
       /*
         Build the NixOS system of the machine in machines/<name>, with
         the hardware report that nixos-facter wrote for it in
-        machines/<name>/facter.json.  The facter module sets
+        machines/<name>/facter.json.  The facter module of nixpkgs sets
         nixpkgs.hostPlatform from the report.
       */
       mkNixos =
@@ -83,9 +81,8 @@
           specialArgs = { inherit inputs; };
           modules = [
             nix-flatpak.nixosModules.nix-flatpak
-            nixos-facter-modules.nixosModules.facter
             {
-              config.facter.reportPath =
+              config.hardware.facter.reportPath =
                 let
                   report = ./machines/${name}/facter.json;
                 in
