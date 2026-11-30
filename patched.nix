@@ -69,12 +69,22 @@ rec {
     ];
   };
 
-  # Same as `nixpkgs.lib.nixosSystem`, but from the patched tree
+  /*
+    Like `nixpkgs.lib.nixosSystem`, but with the modules and lib of the
+    patched tree, which also becomes nixpkgs.flake.source.  The lib gets
+    the overlay of lib/flake-version-info.nix that the flake of nixpkgs
+    applies to its own, from the unpatched input, so that the version
+    and revision of the system name the nixpkgs revision that the tree
+    was patched from.  It lacks the nixos and nixosSystem attributes
+    that the flake of nixpkgs adds.
+  */
   nixosSystem-patched =
     args:
     import "${nixpkgs-patched}/nixos/lib/eval-config.nix" (
       {
-        lib = import "${nixpkgs-patched}/lib";
+        lib = (import "${nixpkgs-patched}/lib").extend (
+          import "${nixpkgs-patched}/lib/flake-version-info.nix" nixpkgs
+        );
         system = null;
         # Errors in inline modules name the file of the caller, not this one
         modulesLocation = (builtins.unsafeGetAttrPos "modules" args).file or null;
