@@ -46,8 +46,6 @@
       flake = false;
     };
 
-    mac-app-util.url = "github:hraban/mac-app-util";
-
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,7 +59,6 @@
       nix-flatpak,
       openwrt-imagebuilder,
       nix-homebrew,
-      mac-app-util,
       treefmt-nix,
       ...
     }@inputs:
@@ -108,7 +105,6 @@
         darwinSystem-patched {
           modules = [
             { nixpkgs.hostPlatform = "aarch64-darwin"; }
-            mac-app-util.darwinModules.default
             nix-homebrew.darwinModules.nix-homebrew
             (
               { config, ... }:
