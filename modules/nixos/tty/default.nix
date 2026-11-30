@@ -16,7 +16,6 @@
     ./gnupg.nix
     ./nix.nix
     ./tools.nix
-    ./editors.nix
     ./version-control.nix
     ./documentation.nix
     ./typesetting.nix
