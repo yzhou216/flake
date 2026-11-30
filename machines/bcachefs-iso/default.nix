@@ -13,13 +13,11 @@
   zramSwap.enable = true;
 
   services = {
-    openssh.enable = true;
     desktopManager.cosmic.enable = true;
     displayManager.cosmic-greeter.enable = true;
   };
 
   programs = {
-    git.enable = true;
     neovim.enable = true;
     tmux.enable = true;
 
@@ -34,10 +32,8 @@
     };
   };
 
-  networking = {
-    networkmanager.wifi.backend = "iwd";
-    wireless.iwd.enable = true;
-  };
+  # NetworkManager of the installer profile, which then enables iwd
+  networking.networkmanager.wifi.backend = "iwd";
 
   /*
     Install a machine of the flake from this system with
@@ -46,7 +42,6 @@
     the store of the live system, which is in RAM.
   */
   environment.systemPackages = with pkgs; [
-    bcachefs-tools
     disko
     dumbpipe
     nixos-anywhere
