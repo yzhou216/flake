@@ -9,7 +9,6 @@
 
     # network
     wget
-    sshfs
     dumbpipe
     miniserve
 

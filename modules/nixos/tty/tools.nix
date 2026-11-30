@@ -6,6 +6,9 @@
   };
 
   environment.systemPackages = with pkgs; [
+    # network
+    sshfs
+
     # NixOS
     nixos-facter
   ];
