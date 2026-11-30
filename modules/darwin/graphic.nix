@@ -1,23 +1,19 @@
 { pkgs, ... }:
 {
-  environment = {
-    systemPackages = with pkgs; [
-      alacritty-graphics
-      jankyborders
+  environment.systemPackages = with pkgs; [
+    alacritty-graphics
+    jankyborders
 
-      # graphics
-      firefox
-      thunderbird
-      mpv
-      gurk-rs
-      tdf
-      digital
-      musescore
-      swift-quit
-    ];
-
-    pathsToLink = [ "/Applications" ];
-  };
+    # graphics
+    firefox
+    thunderbird
+    mpv
+    gurk-rs
+    tdf
+    digital
+    musescore
+    swift-quit
+  ];
 
   fonts.packages = with pkgs; [ nerd-fonts.hack ];
 
