@@ -6,7 +6,7 @@
 #     https://gitlab.com/yiyuz/flake/-/raw/master/scripts/darwin_setup.sh) \
 #     <system>
 
-set -e
+set -euo pipefail
 
 usage() {
   echo 'usage: darwin_setup.sh <system>' >&2
