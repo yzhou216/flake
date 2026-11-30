@@ -14,8 +14,8 @@
     # OpenSSH daemon
     openssh.enable = true;
 
+    # Options that only the tailscale module of NixOS has
     tailscale = {
-      enable = true;
       useRoutingFeatures = "both";
       extraSetFlags = [
         "--exit-node-allow-lan-access=true"

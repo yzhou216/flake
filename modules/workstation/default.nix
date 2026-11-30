@@ -8,6 +8,7 @@
     ./editors.nix
     ./documentation.nix
     ./typesetting.nix
+    ./network.nix
     ./t3code.nix
   ];
 }
