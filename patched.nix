@@ -40,6 +40,8 @@ rec {
       "https://github.com/NixOS/nixpkgs/pull/550395"
       # nixos/t3code: init
       "https://github.com/NixOS/nixpkgs/pull/566470"
+      # nixos/makima: init
+      "https://github.com/NixOS/nixpkgs/pull/595374"
     ];
   };
 
