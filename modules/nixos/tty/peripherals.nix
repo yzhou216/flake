@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   /*
     nixos-facter-modules turns on the graphics stack, hardware.graphics
@@ -10,14 +10,33 @@
   */
   facter.detected.graphics.enable = lib.mkDefault false;
 
-  services.keyd = {
+  /*
+    Caps Lock acts as Control, and Control with [ sends Escape, on every
+    physical keyboard, from boot.  makima runs without a session type
+    in the environment of the user manager of yiyu, and reads that
+    environment again every few seconds, so that it follows a graphical
+    session that exports one at login.
+  */
+  services.makima = {
     enable = true;
-    keyboards.default = {
-      ids = [ "*" ];
-      settings = {
-        main.capslock = "leftcontrol";
-        "control"."[" = "esc";
-      };
+    user = "yiyu";
+
+    # Wildcard for every keyboard without a configuration of its own
+    devices."*".remap = {
+      KEY_CAPSLOCK = [ "KEY_LEFTCTRL" ];
+      "KEY_LEFTCTRL-KEY_LEFTBRACE" = [ "KEY_ESC" ];
+      "KEY_RIGHTCTRL-KEY_LEFTBRACE" = [ "KEY_ESC" ];
     };
+
+    # TODO: drop the override once nixpkgs packages a release of makima
+    # with the pull requests
+    package = pkgs.makima.overrideAttrs (prevAttrs: {
+      patches = (prevAttrs.patches or [ ]) ++ [
+        # udev_monitor: match every keyboard with a wildcard config file
+        (builtins.fetchurl "https://github.com/cyber-sushi/makima/pull/67.diff")
+        # udev_monitor: run without a graphical session and follow it later
+        (builtins.fetchurl "https://github.com/cyber-sushi/makima/pull/68.diff")
+      ];
+    });
   };
 }
