@@ -16,7 +16,6 @@
         type = "gpt";
         partitions = {
           ESP = {
-            name = "ESP";
             size = "512M";
             type = "EF00";
             content = {
@@ -36,7 +35,6 @@
             };
           };
           root = {
-            name = "root";
             size = "100%";
             content = {
               type = "bcachefs";
