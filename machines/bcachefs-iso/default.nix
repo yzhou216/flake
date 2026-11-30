@@ -42,6 +42,12 @@
     };
   };
 
+  /*
+    Install a machine of the flake from this system with
+    scripts/nixos_install.sh, which builds it on the target disk.
+    disko-install, and nixos-anywhere aimed at this system, build it in
+    the store of the live system, which is in RAM.
+  */
   environment.systemPackages = with pkgs; [
     bcachefs-tools
     disko
