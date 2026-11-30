@@ -8,7 +8,7 @@ let
   cfg = config.homebrew;
 in
 {
-  environment.systemPath = [ "/opt/homebrew/bin" ];
+  environment.systemPath = [ "${cfg.prefix}/bin" ];
 
   homebrew = {
     enable = true;
