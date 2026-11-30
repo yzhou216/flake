@@ -8,7 +8,6 @@
     ./defaults.nix
     ./homebrew.nix
     ./editors.nix
-    ./network.nix
     ./shell.nix
     ./tools.nix
   ];
