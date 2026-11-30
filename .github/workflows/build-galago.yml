@@ -1,6 +1,8 @@
 on:
   schedule:
-    - cron: "0 */1 * * *"
+    # Every hour at minute 17, away from the start of the hour, when
+    # GitHub delays scheduled runs the most and drops some of them
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 jobs:
