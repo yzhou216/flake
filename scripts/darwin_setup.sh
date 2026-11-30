@@ -97,7 +97,7 @@ sudo nvram boot-args=-arm64e_preview_abi
 
 # dotfiles
 if [ ! -d ~/dotfiles ]; then
-  nix-shell --packages git --run "git clone --branch darwin \
+  nix-shell --packages git --run "git clone --branch master \
     https://gitlab.com/yiyuz/dotfiles.git ~/dotfiles"
 fi
 cd ~/dotfiles/
