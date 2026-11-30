@@ -1,14 +1,15 @@
 { lib, pkgs, ... }:
 {
   /*
-    nixos-facter-modules turns on the graphics stack, hardware.graphics
-    with Mesa and the DRM modules of the graphics card in the initrd,
-    whenever the hardware report lists a monitor.  The report of a
-    virtual machine lists the display of QEMU as one, so a machine
-    without a screen would get a graphics stack that nothing uses.  Keep
-    it off by default; the graphic directory turns it back on.
+    The facter module of nixpkgs turns on the graphics stack,
+    hardware.graphics with Mesa and the DRM modules of the graphics card
+    in the initrd, whenever the hardware report lists a monitor.  The
+    report of a virtual machine lists the display of QEMU as one, so a
+    machine without a screen would get a graphics stack that nothing
+    uses.  Keep it off by default; the graphic directory turns it back
+    on.
   */
-  facter.detected.graphics.enable = lib.mkDefault false;
+  hardware.facter.detected.graphics.enable = lib.mkDefault false;
 
   /*
     Caps Lock acts as Control, and Control with [ sends Escape, on every
