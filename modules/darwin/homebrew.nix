@@ -13,7 +13,6 @@ in
   homebrew = {
     enable = true;
     global.brewfile = true;
-    masApps = { };
     casks = [
       "libreoffice"
       "scroll-reverser"
