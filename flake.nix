@@ -111,7 +111,6 @@
               {
                 nix-homebrew = {
                   enable = true;
-                  enableRosetta = true;
                   user = config.system.primaryUser;
                   taps = {
                     "homebrew/homebrew-core" = inputs.homebrew-core;
