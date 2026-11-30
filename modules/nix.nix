@@ -14,7 +14,8 @@
       auto-optimise-store = true;
       trusted-users = [
         "root"
-        "@wheel"
+        # Administrators, in the admin group on macOS, whose wheel holds only root
+        (if pkgs.stdenv.hostPlatform.isDarwin then "@admin" else "@wheel")
       ];
     };
   };
