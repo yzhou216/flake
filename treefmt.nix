@@ -57,7 +57,6 @@ in
     excludes = [
       ".editorconfig"
       # Hardware reports that nixos-facter writes
-      "machines/nixos/facter/*.json"
       "machines/*/facter.json"
     ];
   };
