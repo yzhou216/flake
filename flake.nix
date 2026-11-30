@@ -78,7 +78,6 @@
       mkNixos =
         name:
         nixosSystem-patched {
-          specialArgs = { inherit inputs; };
           modules = [
             nix-flatpak.nixosModules.nix-flatpak
             {
