@@ -17,7 +17,6 @@
     ./tools.nix
     ./version-control.nix
     ./documentation.nix
-    ./typesetting.nix
     ./t3code
   ];
 }
