@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
 usage() {
   echo 'usage: darwin_setup.sh <system>' >&2
