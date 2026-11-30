@@ -9,7 +9,6 @@
     ./users.nix
     ./network.nix
     ./peripherals.nix
-    ./snapshots.nix
     ./podman.nix
     ./guix.nix
     ./rqbit.nix

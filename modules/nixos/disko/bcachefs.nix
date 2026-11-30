@@ -92,8 +92,25 @@
     };
   };
 
-  # Verify the checksums of all data once a month
-  services.bcachefs.autoScrub.enable = true;
+  services = {
+    # Verify the checksums of all data once a month
+    bcachefs.autoScrub.enable = true;
+
+    # Snapshots of /home/yiyu, kept in its .snapshots subvolume
+    snapper.configs.home = {
+      SUBVOLUME = "/home/yiyu";
+      FSTYPE = "bcachefs";
+      ALLOW_USERS = [ "yiyu" ];
+      TIMELINE_CREATE = true;
+      TIMELINE_CLEANUP = true;
+
+      # Keep one day of hourly and three days of daily snapshots
+      TIMELINE_LIMIT_HOURLY = 24;
+      TIMELINE_LIMIT_DAILY = 3;
+      TIMELINE_LIMIT_MONTHLY = 0;
+      TIMELINE_LIMIT_YEARLY = 0;
+    };
+  };
 
   /*
     disko creates the nested subvolumes, and the directories above them,
