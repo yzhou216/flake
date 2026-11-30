@@ -23,9 +23,9 @@ jobs:
         run: nix flake update
 
       # Same target as `nixos-rebuild switch --flake . --impure`;
-      # `--impure` lets patched.nix fetch the current diffs of its pull
-      # requests, and modules/nixos/tty/editors.nix fetch emacs-overlay
-      # and Emacs from master.
+      # `--impure` lets patched.nix and the package overrides of the
+      # modules fetch the current diffs of their pull requests, and the
+      # modules fetch emacs-overlay and Emacs from master.
       # `--keep-going` builds the rest if one package fails, and
       # cachix's daemon pushes each successful path as it builds.
       - name: Build galago

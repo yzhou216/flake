@@ -143,10 +143,10 @@
           `system.build.vm`, which boots a blank root disk image and
           ignores the disko layout entirely (no bcachefs partitions,
           no swap, and no mounted subvolumes).  It also fails pure
-          evaluation, because modules/nixos/tty/editors.nix fetches
-          emacs-overlay and Emacs from master without pinned hashes.
-          Instead, build a VM backed by a real disko image, which boots
-          the actual bcachefs and swap layout:
+          evaluation, because patched.nix and the package overrides of
+          the modules fetch pull requests at their heads, without
+          pinned hashes.  Instead, build a VM backed by a real disko
+          image, which boots the actual bcachefs and swap layout:
           `$ nix build .#nixosConfigurations.router.config.system.build.vmWithDisko --impure`
         */
         router = mkNixos "router";

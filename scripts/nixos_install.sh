@@ -36,7 +36,8 @@ disko --mode destroy,format,mount --flake "$flake#$system"
 
 # Lix creates build directories in /nix/var/nix/b of the live system
 # rather than in TMPDIR, so move them to the target disk as well.
-# patched.nix fetches pull requests at their current head, which needs
-# --impure.
+# patched.nix and the package overrides of the modules fetch pull
+# requests at their current heads, and Emacs comes from master, which
+# needs --impure.
 nixos-install --flake "$flake#$system" --impure \
   --option build-dir /mnt/nix/var/nix/b
