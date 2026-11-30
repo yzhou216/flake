@@ -9,18 +9,4 @@
     it off by default; the graphic directory turns it back on.
   */
   facter.detected.graphics.enable = lib.mkDefault false;
-
-  # TODO: migrate to makima (https://github.com/cyber-sushi/makima) once it
-  # can remap every keyboard (https://github.com/cyber-sushi/makima/pull/67);
-  # the port is on the graphic/makima branch
-  services.keyd = {
-    enable = true;
-    keyboards.default = {
-      ids = [ "*" ];
-      settings = {
-        main.capslock = "leftcontrol";
-        "control"."[" = "esc";
-      };
-    };
-  };
 }
