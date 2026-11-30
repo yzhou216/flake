@@ -3,6 +3,7 @@
     ../../nix.nix
     ../../nixpkgs.nix
     ../../workstation
+    ../bcachefs
     ./boot.nix
     ./locale.nix
     ./users.nix
