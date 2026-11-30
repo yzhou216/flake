@@ -61,7 +61,7 @@ printf '%s\n' "$password" | sudo -S nvram boot-args=-arm64e_preview_abi
 # dotfiles
 if [ ! -d ~/dotfiles ]; then
   nix-shell -p git --run \
-    "git clone -b darwin https://gitlab.com/yiyuz/dotfiles.git ~/dotfiles"
+    "git clone -b master https://gitlab.com/yiyuz/dotfiles.git ~/dotfiles"
 fi
 cd ~/dotfiles/
 nix-shell -p gnumake stow git --run "make && make install"
