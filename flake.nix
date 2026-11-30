@@ -21,9 +21,7 @@
 
     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
     disko = {
-      # TODO: revert to master once
-      # https://github.com/nix-community/disko/pull/1277 is merged
-      url = "github:nix-community/disko/6747342da148f6cb28c8405a70fe00455a0ba027";
+      url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
