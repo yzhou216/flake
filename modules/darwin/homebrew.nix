@@ -19,7 +19,6 @@ in
 
     casks = [
       "libreoffice"
-      "scroll-reverser"
       "signal"
       "steam"
     ];

@@ -50,6 +50,14 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    scrollreversed = {
+      url = "github:yzhou216/scrollreversed";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
   };
 
   outputs =
@@ -60,6 +68,7 @@
       openwrt-imagebuilder,
       nix-homebrew,
       treefmt-nix,
+      scrollreversed,
       ...
     }@inputs:
     let
@@ -106,6 +115,7 @@
           modules = [
             { nixpkgs.hostPlatform = "aarch64-darwin"; }
             nix-homebrew.darwinModules.nix-homebrew
+            scrollreversed.darwinModules.default
             (
               { config, ... }:
               {
