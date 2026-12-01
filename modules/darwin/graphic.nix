@@ -22,5 +22,12 @@
     yabai.enableScriptingAddition = true;
     skhd.enable = true;
     sketchybar.enable = true;
+
+    # Natural scrolling on the trackpad alone, and three lines per step
+    # of a mouse wheel, without acceleration
+    scrollreversed = {
+      enable = true;
+      settings.lines = 3;
+    };
   };
 }
