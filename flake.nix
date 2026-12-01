@@ -198,6 +198,7 @@
         );
 
       darwinConfigurations = {
+        galapagos = mkDarwin "galapagos";
         iris = mkDarwin "iris";
         lexi = mkDarwin "lexi";
       };

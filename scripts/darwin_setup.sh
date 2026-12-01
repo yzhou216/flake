@@ -11,7 +11,7 @@ set -euo pipefail
 usage() {
   echo 'usage: darwin_setup.sh <system>' >&2
   echo 'where <system> names one of the darwinConfigurations of the flake,' \
-    'such as iris or lexi' >&2
+    'such as galapagos, iris, or lexi' >&2
   exit 2
 }
 
