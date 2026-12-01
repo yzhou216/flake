@@ -10,5 +10,6 @@
     ./editors.nix
     ./shell.nix
     ./tools.nix
+    ./nix.nix
   ];
 }
