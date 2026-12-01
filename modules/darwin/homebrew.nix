@@ -13,6 +13,10 @@ in
   homebrew = {
     enable = true;
     global.brewfile = true;
+
+    # Upgrade the casks to the versions in the taps that flake.lock pins
+    onActivation.upgrade = true;
+
     casks = [
       "libreoffice"
       "scroll-reverser"
