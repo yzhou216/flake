@@ -9,6 +9,7 @@
     ./documentation.nix
     ./typesetting.nix
     ./network.nix
+    ./nix.nix
     ./t3code.nix
   ];
 }

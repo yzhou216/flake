@@ -1,0 +1,10 @@
+{
+  # Collect the garbage of the store weekly, keeping recent generations
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      extraArgs = "--keep-since 4d --keep 3";
+    };
+  };
+}
