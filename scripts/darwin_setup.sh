@@ -10,7 +10,7 @@ usage() {
 }
 
 [ $# -eq 1 ] || usage
-# Name of the configuration and its user, also written to ~/.zprofile
+# Name of the configuration, also written to ~/.zprofile
 system=$1
 case $system in
   '' | *[![:alnum:]_-]*) usage ;;
@@ -90,6 +90,10 @@ case " $systems " in
     ;;
 esac
 
+# The user that the configuration sets up, whose login shell becomes bash
+user=$(nix_flakes eval --raw \
+  ".#darwinConfigurations.$system.config.system.primaryUser")
+
 # nix-darwin, with the darwin-rebuild of the darwin input that flake.lock pins
 darwin_rebuild=$(nix_flakes build --no-link --print-out-paths \
   ".#darwinConfigurations.$system.config.system.build.darwin-rebuild")
@@ -99,7 +103,7 @@ sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system" \
 
 # Change login shell to bash for the user of the system
 printf '%s\n' "$password" |
-  sudo -S chsh -s /run/current-system/sw/bin/bash "$system"
+  sudo -S chsh -s /run/current-system/sw/bin/bash "$user"
 
 # Nothing is left for the next login to run
 rm -f ~/.zprofile
