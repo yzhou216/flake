@@ -9,9 +9,11 @@
       /*
         `imageSize` is only used by the disko image builder
         (e.g. `vmWithDisko`); real hardware ignores this and sizes the
-        disk from whatever device it lands on.
+        disk from whatever device it lands on.  After the ESP and swap,
+        80G leaves about 47G for the root of the image, room for the
+        closure of galago, and the image file is sparse.
       */
-      imageSize = "40G";
+      imageSize = "80G";
       content = {
         type = "gpt";
         partitions = {
