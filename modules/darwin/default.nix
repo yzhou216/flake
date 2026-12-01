@@ -10,6 +10,7 @@
     ./editors.nix
     ./shell.nix
     ./tools.nix
+    ./version-control.nix
     ./nix.nix
   ];
 }
