@@ -79,6 +79,5 @@
 
     # LLMs
     opencode
-    claude-code
   ];
 }
