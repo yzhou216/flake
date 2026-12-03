@@ -90,15 +90,17 @@ case " $systems " in
     ;;
 esac
 
-# The user that the configuration sets up, whose login shell becomes bash
-user=$(nix_flakes eval --raw \
+# The user that the configuration sets up, whose login shell becomes bash.
+# patched.nix fetches pull requests at their current heads, which needs
+# --impure, as in nixos_install.sh.
+user=$(nix_flakes eval --impure --raw \
   ".#darwinConfigurations.$system.config.system.primaryUser")
 
 # nix-darwin, with the darwin-rebuild of the darwin input that flake.lock pins
-darwin_rebuild=$(nix_flakes build --no-link --print-out-paths \
+darwin_rebuild=$(nix_flakes build --impure --no-link --print-out-paths \
   ".#darwinConfigurations.$system.config.system.build.darwin-rebuild")
 printf '%s\n' "$password" | sudo -S -v
-sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system" \
+sudo "$darwin_rebuild/bin/darwin-rebuild" switch --flake ".#$system" --impure \
   --option accept-flake-config true
 
 # Change login shell to bash for the user of the system
