@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   system = {
     startup.chime = false;
@@ -79,6 +80,34 @@
 
       # Disable pointer acceleration
       CustomUserPreferences.NSGlobalDomain."com.apple.mouse.linear" = true;
+
+      # Switch to desktop 1 to 6 (symbolic hot keys 118 to 123) with cmd+1 to
+      # cmd+6, given as the character, the virtual key code, and the modifier
+      # mask of cmd, since yabai cannot focus spaces on macOS 27
+      CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys = builtins.listToAttrs (
+        builtins.genList (i: {
+          name = toString (118 + i);
+          value = {
+            enabled = true;
+            value = {
+              parameters = [
+                (49 + i)
+                (builtins.elemAt [ 18 19 20 21 23 22 ] i)
+                1048576
+              ];
+              type = "standard";
+            };
+          };
+        }) 6
+      );
     };
+
+    # Apply the keyboard shortcuts at once, which macOS otherwise reads at the
+    # next login
+    activationScripts.postActivation.text = ''
+      launchctl asuser "$(id -u -- ${config.system.primaryUser})" \
+        sudo --user=${config.system.primaryUser} -- \
+        /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+    '';
   };
 }
