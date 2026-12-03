@@ -81,25 +81,37 @@
       # Disable pointer acceleration
       CustomUserPreferences.NSGlobalDomain."com.apple.mouse.linear" = true;
 
-      # Switch to desktop 1 to 6 (symbolic hot keys 118 to 123) with cmd+1 to
-      # cmd+6, given as the character, the virtual key code, and the modifier
-      # mask of cmd, since yabai cannot focus spaces on macOS 27
-      CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys = builtins.listToAttrs (
-        builtins.genList (i: {
-          name = toString (118 + i);
-          value = {
+      /*
+        Switch to desktop 1 to 6 (symbolic hot keys 118 to 123) with cmd+1
+        to cmd+6, and move to the desktop on the left or right (79 and 81)
+        with cmd+semicolon and cmd+quote, as the tags of kwm, since yabai
+        cannot focus spaces on macOS 27.  A shortcut is given as the
+        character, the virtual key code, and the modifier mask of cmd.
+      */
+      CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys =
+        let
+          cmd = character: keyCode: {
             enabled = true;
             value = {
               parameters = [
-                (49 + i)
-                (builtins.elemAt [ 18 19 20 21 23 22 ] i)
+                character
+                keyCode
                 1048576
               ];
               type = "standard";
             };
           };
-        }) 6
-      );
+        in
+        builtins.listToAttrs (
+          builtins.genList (i: {
+            name = toString (118 + i);
+            value = cmd (49 + i) (builtins.elemAt [ 18 19 20 21 23 22 ] i);
+          }) 6
+        )
+        // {
+          "79" = cmd 59 41;
+          "81" = cmd 39 39;
+        };
     };
 
     # Apply the keyboard shortcuts at once, which macOS otherwise reads at the
