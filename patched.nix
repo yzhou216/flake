@@ -135,8 +135,10 @@ rec {
 
   /*
     Like `darwin.lib.darwinSystem`, but with the modules of the patched
-    tree.  The version and revision of the system name the nix-darwin
-    revision that the tree was patched from.
+    tree and the packages of the patched Nixpkgs.  The version and
+    revision of the system name the nix-darwin revision that the tree was
+    patched from, and those of Nixpkgs the revision that its tree was
+    patched from.
   */
   darwinSystem-patched =
     args:
@@ -150,8 +152,18 @@ rec {
           (
             { lib, ... }:
             {
-              nixpkgs.source = lib.mkDefault nixpkgs;
-              nixpkgs.flake.source = lib.mkDefault nixpkgs.outPath;
+              nixpkgs.source = lib.mkDefault (
+                nixpkgs-patched
+                // {
+                  inherit (nixpkgs)
+                    rev
+                    shortRev
+                    lastModified
+                    lastModifiedDate
+                    ;
+                }
+              );
+              nixpkgs.flake.source = lib.mkDefault nixpkgs-patched.outPath;
               system.checks.verifyNixPath = lib.mkDefault false;
               system.darwinVersionSuffix = ".${darwin.shortRev or darwin.dirtyShortRev or "dirty"}";
               system.darwinRevision = lib.mkIf (darwin ? rev) darwin.rev;
