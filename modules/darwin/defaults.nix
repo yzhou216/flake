@@ -86,22 +86,31 @@
         Switch to desktop 1 to 6 (symbolic hot keys 118 to 123) with cmd+1
         to cmd+6, and move to the desktop on the left or right (79 and 81)
         with cmd+semicolon and cmd+quote, as the tags of kwm, since yabai
-        cannot focus spaces on macOS 27.  A shortcut is given as the
-        character, the virtual key code, and the modifier mask of cmd.
+        cannot focus spaces on macOS 27.  Save a picture of a selected area
+        as a file (30) with cmd+alt+s, and copy one to the clipboard (31)
+        with cmd+ctrl+alt+s, for the super+alt+s of kwm, since macOS asks
+        before it lets skhd capture the screen.  A shortcut is given as the
+        character, the virtual key code, and the sum of the masks of its
+        modifiers.
       */
       CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys =
         let
-          cmd = character: keyCode: {
+          # Modifier masks of cmd, alt and ctrl
+          command = 1048576;
+          option = 524288;
+          control = 262144;
+          shortcut = modifiers: character: keyCode: {
             enabled = true;
             value = {
               parameters = [
                 character
                 keyCode
-                1048576
+                modifiers
               ];
               type = "standard";
             };
           };
+          cmd = shortcut command;
         in
         builtins.listToAttrs (
           builtins.genList (i: {
@@ -110,6 +119,8 @@
           }) 6
         )
         // {
+          "30" = shortcut (command + option) 115 1;
+          "31" = shortcut (command + control + option) 115 1;
           "79" = cmd 59 41;
           "81" = cmd 39 39;
         };
