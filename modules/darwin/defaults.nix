@@ -72,7 +72,8 @@
 
       screencapture = {
         disable-shadow = true;
-        location = "~/Pictures";
+        # Where kwm saves its screenshots too
+        location = "~/Pictures/Screenshots";
       };
 
       # 5 "ticks" in GUI
@@ -114,9 +115,12 @@
         };
     };
 
-    # Apply the keyboard shortcuts at once, which macOS otherwise reads at the
-    # next login
+    # Make the directory of screenshots, without which macOS saves them to the
+    # desktop, and apply the keyboard shortcuts at once, which macOS otherwise
+    # reads at the next login
     activationScripts.postActivation.text = ''
+      sudo --user=${config.system.primaryUser} -- \
+        mkdir -p ~${config.system.primaryUser}/Pictures/Screenshots
       launchctl asuser "$(id -u -- ${config.system.primaryUser})" \
         sudo --user=${config.system.primaryUser} -- \
         /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
