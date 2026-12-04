@@ -64,6 +64,8 @@ rec {
       "https://github.com/NixOS/nixpkgs/pull/550395"
       # nixos/t3code: init
       "https://github.com/NixOS/nixpkgs/pull/566470"
+      # t3code: expose the runtime packages in passthru
+      "https://github.com/NixOS/nixpkgs/pull/597431"
       # nixos/makima: init
       "https://github.com/NixOS/nixpkgs/pull/595374"
     ];
