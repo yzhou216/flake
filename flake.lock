@@ -24,11 +24,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796097184,
-        "narHash": "sha256-ODt8fCTzG7Ijfja5S9j9Ea9Gle0XJrbeVRwuCG58ut8=",
+        "lastModified": 1796523853,
+        "narHash": "sha256-us7bWsz1Qd5gEaOZJKHCq27pdTbzyeg4hspXWum5Jhs=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "1722c669c27ac41528d73e4933f4bbede026f34b",
+        "rev": "63721512e2c96f940a270931d83ed79cc5e57497",
         "type": "github"
       },
       "original": {
@@ -60,6 +60,27 @@
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
+          "ise-aup",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_2": {
+      "inputs": {
+        "nixpkgs-lib": [
           "openwrt-imagebuilder",
           "nixpkgs"
         ]
@@ -78,7 +99,7 @@
         "type": "github"
       }
     },
-    "flake-parts_2": {
+    "flake-parts_3": {
       "inputs": {
         "nixpkgs-lib": [
           "scrollreversed",
@@ -102,11 +123,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796114757,
-        "narHash": "sha256-20ZaztTa3w6nGFx4JiAv/cgk1QOB9926JFIj3p5J+IE=",
+        "lastModified": 1796532968,
+        "narHash": "sha256-GkLwUxbh9JpX4fMAU4+d+tXdPu0273thiIpwttAHTWk=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "bc0f2ec5d40969f983170a34277a56f21ab92869",
+        "rev": "12c654aaf878441276961c45b528f7ff0dce6724",
         "type": "github"
       },
       "original": {
@@ -118,16 +139,40 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796123441,
-        "narHash": "sha256-+d+/xNv5n5LMIm/s3g18WpCksrkWQo7+ZVakK4NSEQY=",
+        "lastModified": 1796533318,
+        "narHash": "sha256-LziLoxT8JjVSdFzC/o2LV5MNHKgEFt1xaIBX8yylKNY=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "561d31dd3117cd69cc1c329b2307558dfbc29e92",
+        "rev": "9610653dc5ebd8a6eb5881aa5c9d9c1bd983b7fa",
         "type": "github"
       },
       "original": {
         "owner": "homebrew",
         "repo": "homebrew-core",
+        "type": "github"
+      }
+    },
+    "ise-aup": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796695857,
+        "narHash": "sha256-HD13mY2AKuGrcnAEqLLTrYsUIu2uOfUOXum29tIYzuw=",
+        "owner": "yzhou216",
+        "repo": "ise-aup",
+        "rev": "dca1e9be8ceb93f7c3584ff34a3f1a960c9c0915",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yzhou216",
+        "repo": "ise-aup",
         "type": "github"
       }
     },
@@ -166,11 +211,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796122893,
-        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
+        "lastModified": 1796533323,
+        "narHash": "sha256-dTV4MH/i4hjSIq2Qm+I4j+l2mSmlz2+hOFIyK5et5KA=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
+        "rev": "bec6422bc15ee6e55149fd54139c31e65bfbbe1a",
         "type": "github"
       },
       "original": {
@@ -182,18 +227,18 @@
     },
     "openwrt-imagebuilder": {
       "inputs": {
-        "flake-parts": "flake-parts",
+        "flake-parts": "flake-parts_2",
         "nixpkgs": [
           "nixpkgs"
         ],
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796074116,
-        "narHash": "sha256-bK4Zd6TgvhSFFAdew6bQzhKmYq4UWRVfhlzWB0rr1IE=",
+        "lastModified": 1796407652,
+        "narHash": "sha256-bjvowdO7zKfIvMtN+M2s/FIrjIjam1ssVh01605w+oE=",
         "owner": "astro",
         "repo": "nix-openwrt-imagebuilder",
-        "rev": "38c2e4ebe46d0738793dadb070d8289f1c6e0014",
+        "rev": "65cf51c306070ed5646a73d03532cb46b6d029f2",
         "type": "github"
       },
       "original": {
@@ -208,6 +253,7 @@
         "disko": "disko",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "ise-aup": "ise-aup",
         "nix-flatpak": "nix-flatpak",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
@@ -239,7 +285,7 @@
     },
     "scrollreversed": {
       "inputs": {
-        "flake-parts": "flake-parts_2",
+        "flake-parts": "flake-parts_3",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -284,11 +330,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795894162,
-        "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
+        "lastModified": 1796276933,
+        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
+        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
         "type": "github"
       },
       "original": {

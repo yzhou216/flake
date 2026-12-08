@@ -51,6 +51,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    ise-aup = {
+      url = "github:yzhou216/ise-aup";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
+
     scrollreversed = {
       url = "github:yzhou216/scrollreversed";
       inputs = {
@@ -68,6 +76,7 @@
       openwrt-imagebuilder,
       nix-homebrew,
       treefmt-nix,
+      ise-aup,
       scrollreversed,
       ...
     }@inputs:
@@ -89,6 +98,7 @@
         nixosSystem-patched {
           modules = [
             nix-flatpak.nixosModules.nix-flatpak
+            ise-aup.nixosModules.default
             {
               config.hardware.facter.reportPath =
                 let
@@ -115,6 +125,7 @@
           modules = [
             { nixpkgs.hostPlatform = "aarch64-darwin"; }
             nix-homebrew.darwinModules.nix-homebrew
+            ise-aup.darwinModules.default
             scrollreversed.darwinModules.default
             (
               { config, ... }:
