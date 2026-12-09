@@ -17,6 +17,8 @@ in
     # Upgrade the casks to the versions in the taps that flake.lock pins
     onActivation.upgrade = true;
 
+    onActivation.extraEnv.HOMEBREW_NO_ASK = "1";
+
     casks = [
       "libreoffice"
       "signal"
