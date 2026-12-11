@@ -295,11 +295,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796001789,
-        "narHash": "sha256-ev2pRua0tjm7DEQ7B0guXimksMXOaGuamqzPMWGYji4=",
+        "lastModified": 1797023118,
+        "narHash": "sha256-alHncfcfyxtPbjGBdAno7y1WgOXuKpG0W8GHIKLwii4=",
         "owner": "yzhou216",
         "repo": "scrollreversed",
-        "rev": "cf6dbcbb99dc4975e8c1ccf11cdec424bee89499",
+        "rev": "c67db740f771d59a87ae267189ae390ddf1e6a4c",
         "type": "github"
       },
       "original": {
