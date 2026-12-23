@@ -5,7 +5,6 @@
 {
   imports = [
     ../../modules/nix.nix
-    ../../modules/nixos/bcachefs
   ];
 
   boot.supportedFilesystems.bcachefs = true;
